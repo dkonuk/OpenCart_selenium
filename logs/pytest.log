@@ -1,0 +1,7 @@
+2026-05-19 14:27:06 | DEBUG    | conftest | TestConfig created: TestConfig(browser='chrome', headless=False, base_url='https://automationexercise.com/', implicit_wait=10, explicit_wait=10, page_load_timeout=60, screenshot_on_failure=True, save_screenshots=False, screenshot_path='screenshots', log_level='INFO', log_file='logs/test_execution.log', remote_execution=False, remote_url=None)
+2026-05-19 14:27:06 | INFO     | conftest | Creating chrome driver
+2026-05-19 14:27:06 | INFO     | utilities.driver_factory | Creating chrome driver (headless=False)
+2026-05-19 14:27:06 | DEBUG    | utilities.driver_factory | Options configured with 7 arguments
+2026-05-19 14:27:06 | INFO     | utilities.driver_factory | Local environment detected. Using Selenium Manager.
+2026-05-19 14:27:08 | INFO     | utilities.driver_factory | Driver ready: WebDriver
+2026-05-19 14:27:14 | INFO     | conftest | Test completed, cleaning up driver

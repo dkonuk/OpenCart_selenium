@@ -1,0 +1,34 @@
+# Use official Python slim image
+FROM python:3.11-slim
+
+# Prevent Python from writing .pyc files and buffer stdout/stderr
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Tell Debian not to prompt for user input during installations
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install Chromium and its matching WebDriver natively from Debian's repositories
+RUN apt-get update && apt-get install -y \
+    chromium \
+    chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
+
+# The Magic Trick: Symlink Chromium so Selenium thinks it is Google Chrome
+RUN ln -s /usr/bin/chromium /usr/bin/google-chrome
+
+# Set working directory
+WORKDIR /app
+
+# Copy dependencies first for better Docker layer caching
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir -r requirements-dev.txt
+
+# Copy the entire framework into the container
+COPY . .
+
+# Create the directories your framework expects
+RUN mkdir -p logs screenshots
+
+# Define the default command using ENTRYPOINT
+ENTRYPOINT ["pytest"]

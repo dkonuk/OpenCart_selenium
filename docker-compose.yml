@@ -1,0 +1,32 @@
+services:
+  # 1. The Selenium Grid Hub (The Router)
+  selenium-hub:
+    image: selenium/hub:4.18.1
+    ports:
+      - "4444:4444"
+
+  # 2. The Chrome Node (The Muscle)
+  chrome-node:
+    image: selenium/node-chrome:4.18.1
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_EVENT_BUS_PUBLISH_PORT=4442
+      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+
+  # 3. Your Test Runner (The Brain)
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Live-syncs your Mac folder directly to the container
+      - /Users/denizkonuk/PycharmProjects/OpenCart_selenium:/app
+    environment:
+      # Injects the Hub URL so Python knows where to send commands
+      - SELENIUM_HUB_URL=http://selenium-hub:4444/wd/hub
+    depends_on:
+      - selenium-hub
+      - chrome-node
