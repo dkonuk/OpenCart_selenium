@@ -1,0 +1,11 @@
+
+.venv/
+screenshots/
+
+
+*.csv
+READMEFORAI.md
+weather_api.py
+Archive.zip
+structure.md
+.gitignore
